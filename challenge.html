@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="showFruits()">Show Fruits</button>
+    <button onclick="addRandomFruit()">Add Random Fruit</button>
+    <div id="fruitlist"></div>
+    <script>
+        var fruits = ["Apple", "Banana", "Orange", "Mango"];
+        var extrafruits = ["Grapes", "Pineapple", "Strawberry", "Blueberry", "Papaya"];
+        
+        function showFruits() {
+            const abc = document.getElementById("fruitlist");
+            var x = '<ul>';
+            for(var i=0; i<fruits.length; i++) {
+                x += `<li>${fruits[i]}</li>`;
+            }
+            x += '</ul>';
+            abc.innerHTML = x;
+        }
+        function addRandomFruit() {
+            var y = Math.floor(Math.random()* extrafruits.length);
+            var z = extrafruits[y];
+            fruits.push(z);
+            showFruits();
+        }
+        //window.onload = showFruits;
+    </script>
+</body>
+</html>
